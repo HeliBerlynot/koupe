@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koupe | Clips verticaux à partir de tes longues vidéos</title>
+<meta name="description" content="Envoie un podcast, un live ou une interview. Koupe en tire des clips verticaux sous-titrés pour TikTok, Reels et Shorts.">
+<meta name="theme-color" content="#ffd51f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd51f'/%3E%3Crect x='11' y='5' width='10' height='22' fill='%23141414'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- Scène dessinée, partagée par la vidéo source et le téléphone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="scene" viewBox="0 0 1600 900">
+    <rect width="1600" height="900" fill="#2b48d8"/>
+    <rect x="640" y="90" width="320" height="400" fill="#223bb8"/>
+    <rect x="672" y="122" width="256" height="336" fill="#ff7a59"/>
+    <circle cx="800" cy="290" r="84" fill="#ffd51f"/>
+    <path d="M150 900V700c0-120 90-190 250-190s250 70 250 190v200z" fill="#f4f1ea"/>
+    <rect x="345" y="400" width="110" height="150" fill="#6d3f2a"/>
+    <ellipse cx="400" cy="320" rx="118" ry="142" fill="#85502f"/>
+    <path d="M276 310c-14-130 50-190 128-190s140 60 122 190c-20-70-60-92-124-92s-108 26-126 92z" fill="#17130f"/>
+    <path d="M950 900V700c0-120 90-190 250-190s250 70 250 190v200z" fill="#ff7a59"/>
+    <rect x="1145" y="400" width="110" height="150" fill="#55301f"/>
+    <circle cx="1200" cy="190" r="100" fill="#17130f"/>
+    <ellipse cx="1200" cy="325" rx="114" ry="138" fill="#6b3d27"/>
+    <path d="M1082 320c-6-110 46-160 118-160s124 50 118 160c-30-60-66-76-118-76s-90 16-118 76z" fill="#17130f"/>
+    <g fill="#141414">
+      <circle cx="362" cy="322" r="11"/><circle cx="438" cy="322" r="11"/>
+      <circle cx="1164" cy="328" r="11"/><circle cx="1236" cy="328" r="11"/>
+      <rect x="0" y="810" width="1600" height="90"/>
+      <rect x="520" y="560" width="58" height="110" rx="29"/><rect x="543" y="660" width="12" height="160"/>
+      <rect x="1022" y="560" width="58" height="110" rx="29"/><rect x="1045" y="660" width="12" height="160"/>
+    </g>
+    <g fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round"><path d="M365 392q35 26 70 0"/><path d="M1168 396q32 22 64 0"/></g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#contenu">koupe</a>
+    <nav aria-label="Navigation principale">
+      <a href="#methode">Méthode</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions</a>
+    </nav>
+    <a class="btn small" href="#commande">Commander</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Ta longue vidéo cache tes meilleurs clips.</h1>
+        <div>
+          <p>Envoie un podcast, un live ou une interview. On repère les moments forts, on recadre, on sous-titre. Tu reçois des clips prêts pour TikTok, Reels et Shorts.</p>
+          <a class="btn" href="#commande">Commander mes clips</a>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="Exemple de découpe">
+        <div class="source">
+          <div class="frame">
+            <svg viewBox="0 0 1600 900" role="img" aria-label="Dessin de deux personnes qui enregistrent un podcast"><use href="#scene"/></svg>
+            <div class="crop" id="crop"></div>
+          </div>
+          <div class="timeline">
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div class="cuts" id="cuts" role="group" aria-label="Choisir un extrait"></div>
+          </div>
+          <div class="times" aria-hidden="true"><span>0:00</span><span>30:00</span><span>1:00:00</span></div>
+          <p class="hint">Exemple dessiné. Choisis un extrait jaune pour voir le clip.</p>
+        </div>
+        <div class="phone">
+          <svg id="phoneSvg" viewBox="147 0 506 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene" width="1600" height="900"/></svg>
+          <p class="caption" id="caption"></p>
+          <span class="len" id="len"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split" id="methode">
+    <h2>De ton lien à tes clips</h2>
+    <ol class="steps">
+      <li><h3>Tu envoies le lien</h3><p>YouTube, Drive, Dropbox ou replay de live. Tu peux noter les passages à ne pas manquer.</p></li>
+      <li><h3>On choisit les moments</h3><p>Une phrase qui accroche, une histoire complète, une réponse nette. Chaque clip doit se comprendre sans la vidéo entière.</p></li>
+      <li><h3>On monte</h3><p>Cadre vertical centré sur la personne qui parle, silences coupés, sous-titres relus à la main.</p></li>
+      <li><h3>Tu valides</h3><p>Tu reçois les fichiers sous <span data-delai></span> après confirmation. Tu demandes tes retouches, puis tu publies.</p></li>
+    </ol>
+  </section>
+
+  <section class="files">
+    <div class="wrap split">
+      <h2>Ce que tu reçois</h2>
+      <dl>
+        <div><dt>Format</dt><dd>MP4 vertical, 1080 × 1920</dd></div>
+        <div><dt>Durée</dt><dd>De 15 à 90 secondes par clip</dd></div>
+        <div><dt>Sous-titres</dt><dd>Incrustés, dans la langue de ta vidéo</dd></div>
+        <div><dt>Filigrane</dt><dd>Aucun. Les clips portent ta marque, pas la nôtre</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" id="tarifs">
+    <h2>Tarifs</h2>
+    <div class="plans" id="plans"></div>
+  </section>
+
+  <section class="wrap split" id="questions">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>Est-ce que vous garantissez des vues ?</summary><p>Non. Personne ne contrôle ce que les plateformes mettent en avant. On garantit le nombre de clips, le montage et les retouches prévues dans ton offre.</p></details>
+      <details><summary>Puis-je envoyer la vidéo de quelqu'un d'autre ?</summary><p>Seulement avec son autorisation. Tu dois posséder les droits de la vidéo ou avoir l'accord de son propriétaire.</p></details>
+      <details><summary>Quand est-ce que je paie ?</summary><p>Rien n'est débité sur ce site. On confirme d'abord ta vidéo, le prix et le moyen de paiement avec toi.</p></details>
+      <details><summary>Publiez-vous les clips à ma place ?</summary><p>Non. Tu gardes l'accès à tes comptes et tu publies quand tu veux.</p></details>
+    </div>
+  </section>
+
+  <section class="order" id="commande">
+    <div class="wrap split">
+      <div><h2>Commander</h2><p>Décris ta vidéo. Tu relis ton message avant de l'envoyer, et tu ne paies rien maintenant.</p></div>
+      <form id="form">
+        <fieldset><legend>Offre</legend><div class="choices" id="choices"></div></fieldset>
+        <label>Ton nom<input name="nom" autocomplete="name" required maxlength="80"></label>
+        <label>Ton e-mail ou WhatsApp<input name="contact" required maxlength="120"></label>
+        <label>Lien de la vidéo<input name="lien" type="url" placeholder="https://" required maxlength="500"></label>
+        <fieldset><legend>Où vas-tu publier ?</legend><div class="checks">
+          <label><input type="checkbox" name="reseau" value="TikTok"> TikTok</label>
+          <label><input type="checkbox" name="reseau" value="Reels"> Reels</label>
+          <label><input type="checkbox" name="reseau" value="Shorts"> Shorts</label>
+        </div></fieldset>
+        <label>Passages ou consignes (facultatif)<textarea name="notes" rows="4" maxlength="1000"></textarea></label>
+        <label class="rights"><input type="checkbox" name="droits" required> <span>J'ai les droits de cette vidéo ou l'accord de son propriétaire.</span></label>
+        <button class="btn">Préparer ma commande</button>
+      </form>
+      <div class="result" id="result" tabindex="-1" hidden>
+        <h3>Ta commande est prête</h3>
+        <pre id="brief"></pre>
+        <p id="resultNote"></p>
+        <div class="actions" id="actions"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span class="logo">koupe</span><p>« Koupe » veut dire « couper » en créole haïtien.</p></div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
